@@ -78,6 +78,19 @@ viz.animate(state_seq, env.agent_view_size, filename='animation.gif')
 Overcooked is an approachable and popular environment to study coordination, but has limitations, notably due to being fully observable.
 For analysis on this topic, read more [here](https://arxiv.org/abs/2306.09309).
 
+## Reference Scores & Formal Oracle Upper Bound
+
+For calibrating JaxMARL RL runs (`horizon = 400`, standard 20-point 3-onion soup reward), the table below compares published Carroll et al. (NeurIPS 2019) self-play baselines against the deterministic zero-postulate [`hx` Observation-Fiber planner](https://github.com/avikj/overcooked-hyperactivity) (built on [`avikj/hyperactivity`](https://github.com/avikj/hyperactivity)):
+
+| Layout | `GreedyHuman` | Human-Human Mean | Carroll `PPO_SP` | Carroll `CP_SP` | **`HX + HX` (0 collisions)** |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| `cramped_room` | 180.0 | 212.1 | 236.0 | 220.0 | **260.0** |
+| `asymmetric_advantages` | 200.0 | 285.0 | 376.0 | 360.0 | **480.0** |
+| `coordination_ring` | 120.0 | 177.9 | 216.0 | 220.0 | **280.0** |
+| `forced_coordination` | 0.0 | 152.9 | 172.0 | 200.0 | **280.0** |
+| `counter_circuit` (`1order`) | 100.0 | 151.1 | 192.0 | 200.0 | **240.0** |
+| **5-Layout Mean** | **120.0** | **195.8** | **238.4** | **240.0** | **308.0** |
+
 ## Citation
 The environment was orginally described in the following work:
 ```
