@@ -48,7 +48,6 @@ Observations are structured as a width x height x num_channels tensor, with part
 
 - JIT-compiled rendering pipeline for efficient episode visualization
 - Interactive mode for playing alongside trained policies
-- For full-observability multi-recipe (`onion` + `tomato`, explicit cook-trigger) formal upper-bound reference trajectories (`913.0` 8-layout mean, `0` collisions), see [`avikj/overcooked-hyperactivity`](https://github.com/avikj/overcooked-hyperactivity).
 
 ## Citation
 The environment was orginally described in the following work:
